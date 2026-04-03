@@ -133,6 +133,8 @@
     <div class="button">
     <button type="submit" class="btn btn-secondary w-100">Login</button>
     </div>
+    
+    <a href="/forgot-password">Forgot Password?</a>
 
     <p>Don't have an account? 
     <a href="/register">Register Here</a>

@@ -13,9 +13,9 @@
 
                              
 <div class="col-md-6">
-    <label class="form-label mt-3"><b>Previous Category Image</b></label>
+    <label class="form-label mt-3"><b> Category Image</b></label>
     <img src="{{ asset('storage/'.$category->image) }}" width="100" class="mb-2"><br>
-    <label class="form-label mt-3"><b>New Category Image</b></label>
+    <label class="form-label mt-3"><b>Edit Category Image</b></label>
     <input type="file" name="image" class="form-control" value="{{ $category->image }}" >
 </div>
 
@@ -25,22 +25,42 @@
     </textarea>
 </div>
        
-            <label class="form-label mt-3"><b>Previous Category Name</b></label>
-            <input type="text" name="name" 
+           <!-- <label class="form-label mt-3"><b>Child Category Name</b></label>
+            input type="text" name="name" 
                    value="{{ $category->name }}" 
-                   class="form-control mb-3">
+                   class="form-control mb-3"-->
+                 
 
-            <label class="form-label mt-3"><b>New Category Name </b></label>
 
-            
-            <select name="parent_id" class="form-select"  class="form-select">
+
+            <label class="form-label mt-3"><b> Category Name </b></label>
+
+            <select name="parent_id" class="form-select">
+    <option value="">Main Category</option>
+@foreach($categories as $cat)
+    @include('partials.category-option', [
+        'category' => $cat,
+        'level' => 0,
+        'category_edit' => $category
+    ])
+@endforeach
+</select>
+
+        <!--select name="parent_id">
+        <option value="">Main Category</option>
+        @foreach($categories as $cat)
+            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+        @endforeach
+    </select-->
+
+            <!--select name="parent_id" class="form-select"  class="form-select">
                     <option value="">Main Category</option>
                        @foreach($categories as $cat)
                        @include('partials.category-option', ['category' => $cat, 'level' => 0])
                        @endforeach
-                    </select>   
+                    </select-->   
 
-            <button class="btn btn-primary mt-2">Update</button>
+            <button class="btn btn-secondary mt-2">Update</button>
         </form>
 
     </div>

@@ -38,9 +38,7 @@
                 Add to Cart
            </a>
 
-                <button class="btn btn-outline-secondary">
-                    Buy Now
-                </button>
+              
             </div>
 
         </div>

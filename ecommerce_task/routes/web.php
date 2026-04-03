@@ -95,3 +95,10 @@ Route::middleware('auth')->group(function () {
 Route::get('/otp', [AuthController::class, 'showOtp']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::post('/resend-otp', [AuthController::class, 'resendOtp']);
+
+
+
+Route::get('/forgot-password', [AuthController::class, 'forgotForm']);
+Route::post('/send-otp', [AuthController::class, 'sendOtp']);
+Route::get('/reset-password', [AuthController::class, 'resetForm']);
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);

@@ -25,6 +25,7 @@
                         <th class="col-1">Name</th>
                         <th class="col-2">Type</th>
                         <th class="col-1">Parent</th>
+                         <!--th>Category</th-->
                         <th class="col-1">Actions</th>
                         
                     </tr>
@@ -61,13 +62,15 @@
                             @endif
                         </td>
 
-                        <td>
+                      <td>
                             {{ $cat->parent->name ?? 'N/A' }}
                         </td>
 
+                           <!-- <td>{{ $cat->name ?? 'N/A' }}</td-->
+
                         <td>
                             <li class="list-group-item d-flex justify-content-between">
-
+                          
                     <div>
                     <a href="/admin/categories/edit/{{ $cat->id }}"  class="btn btn-sm btn-warning">Edit</a>
                     <a href="/admin/categories/delete/{{ $cat->id }}"  class="btn btn-sm btn-danger"  onclick="return confirm('Delete?')">Delete</a>

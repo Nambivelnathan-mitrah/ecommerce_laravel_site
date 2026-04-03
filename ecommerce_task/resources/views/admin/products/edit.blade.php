@@ -49,18 +49,41 @@
 
             <div class="col-md-12 fw-semibold">
             <label class="form-label">Long Description</label>
-            <textarea name="long_description" class="form-control mb-2">{{ $product->long_description }}</textarea>
+            <textarea name="long_description" 
+                      class="form-control mb-2">{{ $product->long_description }}</textarea>
            </div>
 
             <div class="col-md-12 fw-semibold">
             <label class="form-label">Categories</label>
-            <select name="category_id" class="form-select">
-               <option value="">Main Category</option>
+           <!--select name="category_id" class="form-select mb-2">
+                @foreach($categories as $cat)
+                    <option value="{{ $cat->id }}"
+                        {{ $product->category_id == $cat->id ? 'selected' : '' }}>
+                        {{ $cat->name }}
+                    </option>
+                @endforeach
+            </select-->
+        
+
+            <!--select name="category_id" class="form-select">
+                <option  value="" ></option>
               @foreach($categories as $cat)
               @include('partials.category-option', ['category' => $cat, 'level' => 0])
               @endforeach
 
-            </select>
+            </select-->
+
+    <select name="category_id" class="form-select">
+    <option value="">Main Category</option>
+@foreach($categories as $cat)
+    @include('partials.categorys-option', [
+        'category' => $cat,
+        'level' => 0,
+        'category_edit' => $product->category_id
+
+    ])
+@endforeach
+</select>
 
             </div>
              

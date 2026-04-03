@@ -178,7 +178,66 @@ public function resendOtp()
     return back()->with('success', 'OTP resent successfully');
 }
 
+
+public function forgotForm()
+    {
+        return view('auth.forgot');
+    }
+
+
+
+public function sendOtp(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return back()->with('error', 'Email not found');
+        }
+
+        $otp = rand(100000, 999999);
+
+        $user->update([
+            'otp' => $otp,
+            'otp_expires_at' => now()->addMinute()
+        ]);
+
+        Mail::raw("Your Reset OTP is: $otp", function ($msg) use ($user) {
+            $msg->to($user->email)->subject('Reset Password OTP');
+        });
+
+        session(['reset_user' => $user->id]);
+
+        return redirect('/reset-password');
+    }
+
+    public function resetForm()
+    {
+        return view('auth.reset');
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $user = User::find(session('reset_user'));
+
+        if (!$user) {
+            return redirect('/login');
+        }
+
+        if ($user->otp != $request->otp || now()->gt($user->otp_expires_at)) {
+            return back()->with('error', 'Invalid or expired OTP');
+        }
+
+        $user->update([
+            'password' => Hash::make($request->password),
+            'otp' => null
+        ]);
+
+        return redirect('/login')->with('success', 'Password reset successful');
+    }
 }
+
+
+
 
 
 

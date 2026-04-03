@@ -53,7 +53,7 @@ public function update(Request $request, $id)
     $category = Category::findOrFail($id);
 
     $data = [
-        'name' => $request->name,
+       // 'name' => $request->name,
         'parent_id' => $request->parent_id,
         'description' => $request->description,
     ];
