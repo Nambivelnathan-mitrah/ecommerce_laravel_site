@@ -1,21 +1,19 @@
 @extends('admin.dashboard')
 @section('content')
 
-<div class="card">
-   <div class="card-header  text-white fw-semibold" style="background:#2c3e50;">
-        <h5>All Orders</h5>
-    </div>
-
+    <h3 style="margin-bottom:40px;">User Orders Details</h3>
+ 
     <div class="card-body">
 
-        <table class="table table-striped table-hover">
+        <table id="example" class="table table-striped table-hover">
+            <thead>
             <tr>
                 <th>ID</th>
                 <th>User</th>
                 <th>Total</th>
                 <th>Action</th>
             </tr>
-
+             </thead>
             @foreach($orders as $order)
             <tr>
                 <td>{{ $loop -> iteration }}</td>
@@ -29,8 +27,32 @@
             </tr>
             @endforeach
         </table>
-        {{ $orders->links('pagination::bootstrap-5') }}
+      
     </div>
 </div>
 
 @endsection
+
+
+   
+@push('scripts')
+<script>
+    $(document).ready(function () {
+        $('#example').DataTable({
+            pageLength: 10,
+            ordering: true,
+            searching: true,
+            responsive: true,
+            language: {
+                search: " Search Users:",
+                lengthMenu: "Show _MENU_ users",
+                info: "Showing _START_ to _END_ of _TOTAL_ users",
+                paginate: {
+                    next: "Next",
+                    previous: "Prev"
+                }
+            }
+        });
+    });
+</script>
+@endpush

@@ -128,13 +128,14 @@
     <input type="password" id="loginPassword" name="password" id="password" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default" >
     <i class="fa-solid fa-eye" onclick="toggleLoginPassword()"></i>
 </div>
+    <a href="/forgot-password" style="text-decoration:none; font-size:14px;">Forgot Password?</a>
 
 
     <div class="button">
     <button type="submit" class="btn btn-secondary w-100">Login</button>
     </div>
     
-    <a href="/forgot-password">Forgot Password?</a>
+   
 
     <p>Don't have an account? 
     <a href="/register">Register Here</a>

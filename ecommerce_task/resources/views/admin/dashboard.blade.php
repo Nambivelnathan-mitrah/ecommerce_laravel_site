@@ -101,10 +101,7 @@ gap:30px;
 
 <div class="title">
     <div class="head"><b>ADMIN PANEL</b></div>
-<!--    <div class="navbar"> <a href="/admin/customers/unverified"><i class="fa-solid fa-user"></i> Unverified Users</a>
-        <a href="/admin/customers/verified"><i class="fa-solid fa-user"></i> Verified Users</a>  <i class="fa-solid fa-user-tie"></i>
-        <a href="/admin/customers/inactive"><i class="fa-solid fa-user"></i> Inactive Users</a></div>-->
-    <div><a href="/"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
+    <div><a href="{{ url('/logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
     
 </div>
 
@@ -114,8 +111,8 @@ gap:30px;
         <a href="/admin/unverified"><i class="fa-solid fa-user-lock"></i> Unverified Users</a>
         <a href="/admin/verified"><i class="fa-solid fa-user-check"></i> Verified Users</a>
         <a href="/admin/inactive"><i class="fa-solid fa-user-xmark"></i> Inactive Users</a>
-        <a href="/admin/categories"><i class="fa fa-list"></i>Category</a>                                               <!--/admin/categories-->
-        <a href="/admin/products"><i class="fa-solid fa-bag-shopping"></i>Product</a>                                  <!--/admin/products-->
+        <a href="/admin/categories"><i class="fa fa-list"></i>Category</a>                                               
+        <a href="/admin/products"><i class="fa-solid fa-bag-shopping"></i>Product</a>                                  
         <a href="/admin/orders/index"><i class="fa-solid fa-cart-shopping"></i>Order</a>
         
     </div>

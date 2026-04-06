@@ -19,6 +19,11 @@ public function index()
 
 public function add($id)
 {
+    if (!auth()->check()) {
+        return redirect()->route('login')->with('error', 'Please login first!');
+    }
+
+    
     $product = Product::findOrFail($id);
 
     $cart = Cart::where('user_id', Auth::id())

@@ -46,5 +46,25 @@ class AdminController extends Controller
         $user->delete();
         return back();
     }
-}
+   public function activateUserAjax(Request $request)
+{
+    
+    $user = User::withTrashed()->findOrFail($request->id);
 
+    $user->restore();
+
+ 
+    $user->is_verified = 1;
+    $user->save();
+
+    return response()->json([
+        'success' => true,
+        'user' => [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'mobile' => $user->mobile
+        ]
+    ]);
+}
+}

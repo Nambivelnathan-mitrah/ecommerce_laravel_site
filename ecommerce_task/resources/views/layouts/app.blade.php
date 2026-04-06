@@ -67,6 +67,14 @@
   font-size:19px;
 }
 
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu .dropdown-content {
+    top: 0;
+    left: 100%;
+}
 
 </style>
 
@@ -80,18 +88,31 @@
 
 <div class="d-flex justify-content-end gap-3 text-white">
 
-<div class="dropdown " style="float:right;">
+<div class="dropdown" style="float:right;">
   <button class="dropbtn"> 
-              
-    <i class="fa-solid fa-user"></i><i class="fa-solid fa-angle-down"></i></button>
-          
-<div class="dropdown-content ">
-  <a href="{{ url('/') }}">Sign-in</a>
-  <a href="{{ url('/register') }}">Register</a>
-  <a href="{{ url('/logout') }}">Logout</a>
-  <a href="{{ route('password.edit') }}">Change Password</a>
+    <i class="fa-solid fa-user"></i>
+    <i class="fa-solid fa-angle-down"></i>
+  </button>
+
+  <div class="dropdown-content">
+
+    @if(Auth::check())
+
+        <!-- AFTER LOGIN -->
+        <a href="{{ route('password.edit') }}">Change Password</a>
+        <a href="{{ url('/logout') }}">Logout</a>
+
+    @else
+
+        <!-- BEFORE LOGIN -->
+        <a href="{{ url('/login') }}">Sign-in</a>
+        <a href="{{ url('/register') }}">Register</a>
+
+    @endif
+
+  </div>
 </div>
-</div>
+
 
 <div class="cart-content mt-3 ms-3 ">
 
@@ -109,20 +130,35 @@
 </div>
 
 </nav>
-
 <div class="text-center">
-<div class="bg-white p-3 d-flex justify-content-around shadow-sm ">
+    <div class="bg-white p-3 d-flex justify-content-around shadow-sm">
 
-    @foreach($categories as $cat)
-        <a href="{{ url('/products?category_id='.$cat->id) }}" class="text-decoration-none text-dark text-center">
-            <div>
-                <p style="margin:0 20px; font-size:16px; font-weight:600;">{{ $cat->name }}</p>
+        @foreach($categories as $parent)
+            <div class="dropdown text-center">
+                <!-- Parent category button -->
+                <a href="{{ url('/products?category_id='. $parent->id) }}" class="text-decoration-none text-dark">
+                    <div style="display:flex; align-items:center; justify-content:center;">
+                        <p style="margin:0 10px; font-size:16px; font-weight:600;">{{ $parent->name }}</p>
+                        @if($parent->children->count())
+                            <i class="fa-solid fa-angle-down"></i>
+                        @endif
+                    </div>
+                </a>
+
+                <!-- Child categories dropdown -->
+                @if($parent->children->count())
+                    <div class="dropdown-content">
+                        @foreach($parent->children as $child)
+                            <a href="{{ url('/products?category_id='.$child->id) }}">
+                                {{ $child->name }}
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
-        </a>
-    @endforeach
+        @endforeach
 
-</div>
-</div>
+    </div>
 </div>
 
 <div  class="content">

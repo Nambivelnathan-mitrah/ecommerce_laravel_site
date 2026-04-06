@@ -4,6 +4,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
+
 
 class ProductController extends Controller
 {
@@ -44,10 +46,17 @@ public function store(Request $request)
 
     Product::create($data);
 
-    return redirect('/admin/products');
+    return redirect('/admin/products')->with('success', 'Successfully Added!');
 }
+
+
 public function userProducts(Request $request)
 {
+   if (Auth::check() && Auth::user()->role === 'admin') {
+        return redirect('/admin/dashboard');
+    }
+
+
      $categories = Category::whereNull('parent_id') ->with('children')
      ->get();
 
@@ -69,6 +78,9 @@ public function userProducts(Request $request)
     $products = $products->get();
     return view('products', compact('products', 'categories'));
 }
+
+
+
 
 
 public function edit($id)
@@ -95,15 +107,17 @@ public function update(Request $request, $id)
 
     $product->update($data);
 
-    return redirect('/admin/products')->with('success', 'Updated!');
+    return redirect('/admin/products')->with('success', 'Successfully Updated!');
 }
 
 public function delete($id)
 {
     Product::findOrFail($id)->delete();
 
-    return back()->with('success', 'Deleted!');
+    return back()->with('success', 'Successfully Deleted!');
 }
+
+
 public function show($id)
 {
     $product = Product::findOrFail($id);

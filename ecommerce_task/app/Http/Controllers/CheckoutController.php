@@ -107,7 +107,7 @@ public function placeOrder(Request $request)
     }
 
     Cart::where('user_id', Auth::id())->delete();
-    return redirect('/products')->with('success', 'Order Placed!');
+    return redirect('/')->with('success', 'Order Placed!');
 }
 
 }

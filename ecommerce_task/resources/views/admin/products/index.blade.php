@@ -7,6 +7,24 @@
         </a>
     </div>
 
+
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" id="success-alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            let alert = document.getElementById('success-alert');
+            if(alert) {
+                let bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }
+        }, 3000); // 3 seconds
+    </script>
+@endif
+
      <div class="card shadow-sm mb-4">
         <div class="card-body ">
 
@@ -57,7 +75,30 @@
 
                     <td>
                     <a href="/admin/products/edit/{{ $product->id }}"  class="btn btn-warning btn-sm">Edit</a>
-                    <a href="/admin/products/delete/{{ $product->id }}"  class="btn btn-danger btn-sm" onclick="return confirm('Delete this product?')"> Delete</a>
+
+
+                   <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $product->id }}">Delete</button>
+
+                   <div class="modal fade" id="deleteModal{{ $product->id }}" tabindex="-1"  aria-labelledby="deleteModalLabel{{ $product->id }}" aria-hidden="true">
+                     <div class="modal-dialog">
+                       <div class="modal-content">
+                         <div class="modal-header">
+                           <h5 class="modal-title" id="deleteModalLabel{{ $product->id }}">
+                               Delete Product Confirmation
+                           </h5>
+                           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                         </div>
+                         <div class="modal-body">
+                           Are you sure you want to delete <strong>{{ $product->name }}</strong>?
+                         </div>
+                         <div class="modal-footer">
+                           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                           <a href="/admin/products/delete/{{ $product->id }}" class="btn btn-danger">Yes, Delete</a>
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+
                     </td>
                     </tr>
                     @empty

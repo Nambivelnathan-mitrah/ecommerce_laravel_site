@@ -20,7 +20,10 @@ public function create()
     $categories = Category::with('children')
     ->whereNull('parent_id')
     ->get();
+
+    
     return view('admin.create', compact('categories'));
+    
 }
 
 public function store(Request $request)
@@ -38,7 +41,8 @@ public function store(Request $request)
 
     Category::create($data);
 
-    return back();
+   // return back();
+    return redirect('/admin/categories')->with('success', 'Category added successfully!');
 }
 
 public function edit($id)
@@ -65,13 +69,13 @@ public function update(Request $request, $id)
 
     $category->update($data);
 
-    return redirect('/admin/categories')->with('success', 'Updated!');
+    return redirect('/admin/categories')->with('success', 'Successfully Updated!');
 }
 
 public function delete($id)
 {
     Category::findOrFail($id)->delete();
-    return back()->with('success', 'Deleted!');
+    return back()->with('success', 'Successfully Deleted!');
 }
 
 }

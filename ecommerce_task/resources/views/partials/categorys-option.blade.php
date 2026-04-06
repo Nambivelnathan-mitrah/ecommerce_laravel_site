@@ -1,9 +1,3 @@
-
-
-
-
-
-
 <option value="{{ $category->id }}"
     {{ isset($category_edit) && $category_edit== $category->id ? 'selected' : '' }}>
     
