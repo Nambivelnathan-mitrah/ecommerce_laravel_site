@@ -44,7 +44,6 @@
                         <th class="col-2">Type</th>
                         <th class="col-1">Parent</th>
                         <th class="col-1">Actions</th>
-                        
                     </tr>
                 </thead>
 

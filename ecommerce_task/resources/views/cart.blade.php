@@ -26,10 +26,7 @@
     <button type="submit" class="btn btn-secondary">Remove</button>
     </form>
       
-    <form action="{{ route('cart.buyNow', $cart->id) }}" method="POST" style="display:inline;">
-        @csrf
-        <button type="submit" class="btn btn-warning">Buy Now</button>
-    </form>
+
 
 </div>
 
@@ -37,5 +34,11 @@
 </div>
 @endforeach
 </div>
+    <form action="{{ route('cart.buyNow', $cart->id) }}" method="POST" style="display:inline;">
+        @csrf
+        <div style="display:flex;justify-content:end;">
+        <button type="submit" class="btn btn-warning" >Buy Now</button>
+        </div>
+    </form>
 @endsection
 </div>
