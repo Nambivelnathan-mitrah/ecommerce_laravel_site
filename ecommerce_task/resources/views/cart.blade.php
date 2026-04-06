@@ -7,8 +7,10 @@
 <div class="card shadow-sm mb-4">
     <div class="card-body">
      <div class="row g-2">
+        
          
 @foreach($carts as $cart)
+
 
 <div class="d-flex justify-content-space-between">
 <div style=" margin:10px; padding:10px;"  class="d-flex jusity-content-end col-md-6  ms-2">
@@ -32,8 +34,10 @@
 
 </div>
 </div>
+<hr>
 @endforeach
 </div>
+
     <form action="{{ route('cart.buyNow', $cart->id) }}" method="POST" style="display:inline;">
         @csrf
         <div style="display:flex;justify-content:end;">
