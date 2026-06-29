@@ -31,6 +31,8 @@ Developed a secure role-based authentication system with separate Admin and User
 
 7.After login as an User - OTP Authentication
 <img width="1919" height="950" alt="Screenshot 2026-06-29 154417" src="https://github.com/user-attachments/assets/5a33acfe-12bd-4943-8e15-f7c5a9ebcd61" />
+<img width="1919" height="1020" alt="image" src="https://github.com/user-attachments/assets/33c635cd-df97-4a97-a4ac-289773f47997" />
+
 <img width="1885" height="940" alt="Screenshot 2026-06-29 154754" src="https://github.com/user-attachments/assets/da5552a6-4701-4c0a-bc87-d12d17e62228" />
 <img width="1915" height="791" alt="Screenshot 2026-06-29 154813" src="https://github.com/user-attachments/assets/ddc63b00-ba01-4171-ae7e-36f972f1e470" />
 <img width="1919" height="748" alt="Screenshot 2026-06-29 154822" src="https://github.com/user-attachments/assets/8e5b36f2-9e2e-468c-b9eb-01b5ce606e72" />
